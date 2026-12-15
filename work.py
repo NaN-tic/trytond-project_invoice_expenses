@@ -78,7 +78,7 @@ class Expense(ModelSQL, ModelView):
     def on_change_with_uom_category(self, name=None):
         if not self.product:
             return
-        return self.product.uom.category.id
+        return self.product.default_uom.category.id
 
     @fields.depends('uom')
     def on_change_with_uom_digits(self, name=None):
