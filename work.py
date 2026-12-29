@@ -115,6 +115,22 @@ class Expense(ModelSQL, ModelView):
                 line['analytic_accounts'] = new_entries
         return [line]
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.description:
+            parts.append(self.description)
+        if self.product:
+            parts.append(self.product.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('description', *clause[1:]),
+            ('product.rec_name', *clause[1:]),
+            ]
+
 
 class Project(metaclass=PoolMeta):
     __name__ = 'project.work'
