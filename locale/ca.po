@@ -69,3 +69,7 @@ msgstr "No"
 msgctxt "selection:project.expense,invoiceable:"
 msgid "Yes"
 msgstr "Si"
+
+msgctxt "model:project.expense,string:"
+msgid "Project Expense"
+msgstr "Despesa del projecte"
